@@ -1,0 +1,63 @@
+<div class="card">
+  <h2 class="title">Nueva Venta</h2>
+
+  <div *ngIf="errorMessage" class="alert error">{{ errorMessage }}</div>
+  <div *ngIf="successMessage" class="alert success">{{ successMessage }}</div>
+
+  <div class="form-group">
+    <label>Cliente</label>
+    <select [(ngModel)]="selectedCustomerId" class="input">
+      <option value="0">-- Selecciona un cliente --</option>
+      <option *ngFor="let c of customers" [value]="c.customerId">
+        {{ c.fullName }} — {{ c.email }}
+      </option>
+    </select>
+  </div>
+
+  <div class="form-row">
+    <div class="form-group" style="flex:2">
+      <label>Producto</label>
+      <select [(ngModel)]="selectedProductId" class="input">
+        <option value="0">-- Selecciona un producto --</option>
+        <option *ngFor="let p of products" [value]="p.productId">
+          {{ p.name }} — ${{ p.price }}
+        </option>
+      </select>
+    </div>
+    <div class="form-group" style="flex:1">
+      <label>Cantidad</label>
+      <input type="number" [(ngModel)]="quantity" min="1" class="input" style="width: 100px">
+    </div>
+    <div class="form-group" style="flex:none; justify-content:flex-end; padding-top:22px;">
+      <button (click)="addToCart()" class="btn btn-secondary">+ Agregar</button>
+    </div>
+  </div>
+
+  <h3 class="subtitle">Carrito</h3>
+  <p *ngIf="cart.length === 0" style="color:#888;">No hay productos en el carrito.</p>
+
+  <table *ngIf="cart.length > 0" class="table">
+    <thead>
+      <tr>
+        <th>Producto</th>
+        <th>Precio Unit.</th>
+        <th>Cantidad</th>
+        <th>Subtotal</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of cart; let i = index">
+        <td>{{ item.product.name }}</td>
+        <td>${{ item.product.price }}</td>
+        <td>{{ item.quantity }}</td>
+        <td>${{ item.product.price * item.quantity }}</td>
+        <td><button (click)="removeFromCart(i)" class="btn-remove">✕</button></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="total">Total: <span>${{ getTotal() }}</span></div>
+
+  <button (click)="saveSale()" class="btn btn-primary">Guardar Venta</button>
+</div>

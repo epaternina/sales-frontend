@@ -1,0 +1,49 @@
+<div class="card">
+  <h2 class="title">Detalle de Venta</h2>
+
+  <div *ngIf="errorMessage" class="alert error">{{ errorMessage }}</div>
+
+  <div *ngIf="sale">
+    <div class="info-grid">
+      <div class="info-item">
+        <span class="info-label">ID Venta</span>
+        <span class="info-value">#{{ sale.saleId }}</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label">Cliente</span>
+        <span class="info-value">{{ sale.customerName }}</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label">Fecha</span>
+        <span class="info-value">{{ sale.saleDate | date:'dd/MM/yyyy HH:mm' }}</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label">Total</span>
+        <span class="info-value total">${{ sale.total }}</span>
+      </div>
+    </div>
+
+    <h3 class="subtitle">Items</h3>
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Producto</th>
+          <th>Precio Unit.</th>
+          <th>Cantidad</th>
+          <th>Subtotal</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of sale.items">
+          <td>{{ item.productName }}</td>
+          <td>${{ item.unitPrice }}</td>
+          <td>{{ item.quantity }}</td>
+          <td>${{ item.subtotal }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <br>
+    <a routerLink="/create-sale" class="back-link">← Nueva Venta</a>
+  </div>
+</div>

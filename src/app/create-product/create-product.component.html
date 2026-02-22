@@ -1,0 +1,21 @@
+<div class="card">
+  <h2 class="title">Nuevo Producto</h2>
+
+  <div *ngIf="errorMessage" class="alert error">{{ errorMessage }}</div>
+  <div *ngIf="successMessage" class="alert success">{{ successMessage }}</div>
+
+  <div class="form-group">
+    <label>Nombre</label>
+    <input type="text" [(ngModel)]="request.name" class="input" placeholder="Ej: Laptop Dell">
+  </div>
+
+  <div class="form-group">
+    <label>Precio</label>
+    <input type="number" [(ngModel)]="request.price" min="0" class="input" placeholder="Ej: 1500.00">
+  </div>
+
+  <button (click)="save()" class="btn btn-primary">Guardar Producto</button>
+
+  <br><br>
+  <a routerLink="/create-sale" class="back-link">← Volver a Nueva Venta</a>
+</div>
